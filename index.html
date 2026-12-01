@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART GESTÃO | Sistema Empresarial</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SG</div>
+            <div>
+                <h2>SMART GESTÃO</h2>
+                <span>Enterprise System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav>
+            <a href="#" class="menu-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#" class="menu-item" data-page="compras">
+                <span>🛒</span> Compras
+            </a>
+            <a href="#" class="menu-item" data-page="fornecedores">
+                <span>♙</span> Fornecedores
+            </a>
+            <a href="#" class="menu-item" data-page="financeiro">
+                <span>💰</span> Financeiro
+            </a>
+            <a href="#" class="menu-item" data-page="investimentos">
+                <span>📈</span> Investimentos
+            </a>
+            <a href="#" class="menu-item" data-page="economia">
+                <span>💎</span> Economia
+            </a>
+            <a href="#" class="menu-item" data-page="contratos">
+                <span>📄</span> Contratos
+            </a>
+        </nav>
+
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+
+        <nav>
+            <a href="#" class="menu-item" data-page="usuarios">
+                <span>♧</span> Usuários
+            </a>
+            <a href="#" class="menu-item" data-page="relatorios">
+                <span>▤</span> Relatórios
+            </a>
+            <a href="#" class="menu-item" data-page="configuracoes">
+                <span>⚙</span> Configurações
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Sistema operacional
+            <small>Versão 1.0.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p id="page-description">Visão geral da gestão empresarial</p>
+            </div>
+
+            <div class="user-area">
+                <div class="notification">♧</div>
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gestor do sistema</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <span>PAINEL DE CONTROLE</span>
+                    <h1>Bem-vindo ao SMART GESTÃO</h1>
+                    <p>Acompanhe os principais indicadores da sua empresa.</p>
+                </div>
+                <div class="date" id="current-date"></div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Saldo financeiro</span>
+                        <span class="stat-icon blue">R$</span>
+                    </div>
+                    <h2>R$ 85.450,00</h2>
+                    <small class="positive">↑ 12,5% no período</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Compras do mês</span>
+                        <span class="stat-icon purple">🛒</span>
+                    </div>
+                    <h2>R$ 18.250,00</h2>
+                    <small>32 solicitações</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Investimentos</span>
+                        <span class="stat-icon green">↗</span>
+                    </div>
+                    <h2>R$ 42.800,00</h2>
+                    <small class="positive">↑ 8,2% de rendimento</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Contratos ativos</span>
+                        <span class="stat-icon orange">▤</span>
+                    </div>
+                    <h2>24</h2>
+                    <small class="warning">3 próximos do vencimento</small>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Fluxo financeiro</h3>
+                            <p>Receitas e despesas mensais</p>
+                        </div>
+                        <span class="tag">2026</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Despesas por categoria</h3>
+                            <p>Distribuição dos gastos</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Atividades recentes</h3>
+                        <p>Últimas movimentações do sistema</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Compra de materiais</td>
+                                <td>Compras</td>
+                                <td>01/12/2026</td>
+                                <td>R$ 2.500,00</td>
+                                <td><span class="badge pending">Pendente</span></td>
+                            </tr>
+                            <tr>
+                                <td>Pagamento fornecedor</td>
+                                <td>Financeiro</td>
+                                <td>30/11/2026</td>
+                                <td>R$ 1.850,00</td>
+                                <td><span class="badge success">Pago</span></td>
+                            </tr>
+                            <tr>
+                                <td>Aplicação financeira</td>
+                                <td>Investimentos</td>
+                                <td>29/11/2026</td>
+                                <td>R$ 5.000,00</td>
+                                <td><span class="badge success">Concluído</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="module-page" class="content" hidden>
+            <div class="welcome">
+                <div>
+                    <span>GESTÃO EMPRESARIAL</span>
+                    <h1 id="module-heading"></h1>
+                    <p id="module-description"></p>
+                </div>
+                <button class="primary-button" id="module-action">
+                    + Novo cadastro
+                </button>
+            </div>
+
+            <div class="panel module-placeholder">
+                <div class="placeholder-icon">▦</div>
+                <h2 id="module-empty-title"></h2>
+                <p id="module-empty-description"></p>
+                <small>Este módulo será desenvolvido nas próximas etapas.</small>
+            </div>
+        </section>
+
+        <footer>
+            SMART GESTÃO © 2026 — Sistema Integrado de Gestão Empresarial
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
