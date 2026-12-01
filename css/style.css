@@ -465,3 +465,138 @@ footer {
         flex-direction: column;
     }
 }
+
+/* =================================
+   MÓDULO DE FORNECEDORES
+================================= */
+
+.supplier-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.supplier-form {
+    margin-top: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 12px;
+    color: #a5b4c8;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.search-input {
+    background: #0b1120;
+    border: 1px solid #34445c;
+    color: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.search-input:focus {
+    border-color: #38bdf8;
+}
+
+.form-group input::placeholder,
+.search-input::placeholder {
+    color: #64748b;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.secondary-button {
+    background: #263449;
+    color: #f1f5f9;
+    border: 1px solid #34445c;
+    border-radius: 8px;
+    padding: 12px 17px;
+    cursor: pointer;
+}
+
+.supplier-header {
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-input {
+    max-width: 280px;
+}
+
+.action-button {
+    border: 0;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+    margin: 2px;
+}
+
+.action-button.edit {
+    background: #123b5b;
+    color: #38bdf8;
+}
+
+.action-button.delete {
+    background: #4a2029;
+    color: #fca5a5;
+}
+
+.empty-message {
+    color: #8b9bb3;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .supplier-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
