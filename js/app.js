@@ -61,7 +61,19 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return;
         }
-
+if (page === "compras") {
+    if (typeof window.renderCompras === "function") {
+        window.renderCompras();
+    } else {
+        moduleContent.innerHTML = `
+            <div class="panel">
+                <h3>Módulo de compras não carregado.</h3>
+                <p>Confira o arquivo js/compras.js.</p>
+            </div>
+        `;
+    }
+    return;
+}
         moduleContent.innerHTML = `
             <div class="panel module-placeholder">
                 <div class="placeholder-icon">▦</div>
