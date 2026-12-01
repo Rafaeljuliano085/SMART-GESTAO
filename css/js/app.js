@@ -126,7 +126,12 @@ menuItems.forEach(item => {
             selectedModule.empty;
 
         document.getElementById("module-empty-description").textContent =
-            selectedModule.detail;
+    selectedModule.detail;
+
+// Abre o módulo funcional de fornecedores
+if (page === "fornecedores" && window.renderFornecedores) {
+    window.renderFornecedores();
+}
     });
 
 });
