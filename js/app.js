@@ -59,7 +59,19 @@ document.addEventListener("DOMContentLoaded", () => {
             window.renderFinanceiro();
             return;
         }
-
+        if (page === "financeiro") {
+            if (typeof window.renderFinanceiro === "function") {
+                window.renderFinanceiro();
+            } else {
+                moduleContent.innerHTML = `
+                    <div class="panel">
+                        <h3>Módulo financeiro não carregado.</h3>
+                        <p>Confira o arquivo js/financeiro.js.</p>
+                    </div>
+                `;
+            }
+            return;
+        }
         moduleContent.innerHTML = `
             <div class="panel module-placeholder">
                 <h2>${modulo[0]}</h2>
