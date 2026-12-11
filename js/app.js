@@ -72,6 +72,19 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return;
         }
+        if (page === "investimentos") {
+    if (typeof window.renderInvestimentos === "function") {
+        window.renderInvestimentos();
+    } else {
+        moduleContent.innerHTML = `
+            <div class="panel">
+                <h3>Módulo de investimentos não carregado.</h3>
+                <p>Confira o arquivo js/investimentos.js.</p>
+            </div>
+        `;
+    }
+    return;
+}
         moduleContent.innerHTML = `
             <div class="panel module-placeholder">
                 <h2>${modulo[0]}</h2>
