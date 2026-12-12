@@ -98,6 +98,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return;
 }
+        if (page === "contratos") {
+    if (typeof window.renderContratos === "function") {
+        window.renderContratos();
+    } else {
+        moduleContent.innerHTML = `
+            <div class="panel">
+                <h3>Módulo de contratos não carregado.</h3>
+                <p>Confira o arquivo js/contratos.js.</p>
+            </div>
+        `;
+    }
+    return;
+}
         moduleContent.innerHTML = `
             <div class="panel module-placeholder">
                 <h2>${modulo[0]}</h2>
