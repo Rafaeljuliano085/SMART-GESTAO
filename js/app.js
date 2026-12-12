@@ -85,6 +85,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return;
 }
+        if (page === "economia") {
+    if (typeof window.renderEconomia === "function") {
+        window.renderEconomia();
+    } else {
+        moduleContent.innerHTML = `
+            <div class="panel">
+                <h3>Módulo de economia não carregado.</h3>
+                <p>Confira o arquivo js/economia.js.</p>
+            </div>
+        `;
+    }
+    return;
+}
         moduleContent.innerHTML = `
             <div class="panel module-placeholder">
                 <h2>${modulo[0]}</h2>
